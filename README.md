@@ -1,45 +1,63 @@
-# Genome Sequence & Genetic Variant Analyzer 🧬🔬
+# Genome-X — Genome Sequence & Variant Analysis Workstation
 
-An advanced, full-stack genomic workstation designed for clinical bioinformaticians and researchers to perform needle-in-a-haystack molecular diagnostics. This platform supports pairwise sequence alignment, dynamic codon translation, genetic variant detection (SNVs, insertions, deletions), interactive visualization, and CRISPR-Cas9 sgRNA engineering simulations—coupled with a Gemini-powered clinical genomic copilot.
+Genome-X is a research-oriented genomic analysis application for exploring DNA sequence alignment, variant visualization, codon translation, and CRISPR-Cas9 guide-design simulations. It combines an interactive React interface with a server-side Gemini integration and Firebase services.
 
----
+> **Research software notice:** Genome-X is not a medical device and does not provide a clinical diagnosis. Variant annotations, pathogenicity displays, confidence values, and CRISPR predictions must be independently validated against authoritative databases, laboratory evidence, and qualified professional review. Do not upload identifiable patient data to an unapproved environment.
 
-## 🚀 Key Features
+## Features
 
-### 1. Dynamic Pairwise Alignments (`SequenceVisualizer`)
-*   **Optimal Sequence Pairing**: Aligns reference vs. sample DNA sequences dynamically.
-*   **Visual Mappings**: Color-coded visualization highlights matching bases (A=A), mismatches (substitutions), frame-disrupting insertions/deletions (`-`), and a custom wavy underline pattern denoting **low-confidence base calls (<65% instrument quality)**.
-*   **Detailed Tooltips**: Hovering over any aligned base displays the base coordinate, relative variant status, translation codon details, and simulated sequence confidence index.
+- **Pairwise sequence visualization:** Compare reference and sample sequences, inspect substitutions and indels, and explore base-level details.
+- **Variant mapping:** Explore variant positions and the application's pathogenicity/category visualizations.
+- **AI-assisted interpretation:** Request structured molecular explanations through Gemini, with an offline fallback when the API is unavailable or quota-limited.
+- **CRISPR guide exploration:** Inspect candidate sgRNAs, PAM checks, GC content, and simulated design metrics.
+- **Curated examples:** Explore presets covering BRCA1, HBB, CFTR, SARS-CoV-2 Spike, FAM178B, and EPAS1.
 
-### 2. D3-Powered Interactive Mapping (`VariantScatterPlot`)
-*   **Pathogenicity Mapping**: Renders genetic variants on an interactive scatter plot plotting sequence position (X-axis) against clinical pathogenicity score / ACMG category (Y-axis).
-*   **Intuitive Color Grading**: Vertices are colored by severity (Red for Pathogenic, Yellow for VUS, Green for Benign).
-*   **Interactive Synergy**: Selecting any circle highlights the respective mutation in the sequence editor and loads the in-depth molecular interpretation.
+## Technology
 
-### 3. Gemini-Powered Molecular Interpretations
-*   **Full-Stack Engine**: Performs server-side queries to cross-reference identified variants.
-*   **ACMG Standard Classification**: Provides structured molecular reviews including functional consequence (nonsense mutations, frameshifts, missense substitutions, silent events), clinical syndromes, and ACMG-guided diagnostic recommendations.
-*   **Graceful API Quota Failbacks**: If API quota triggers a `429 RESOURCE_EXHAUSTED` limit, the server automatically degrades into an elegant offline diagnostics reporter with visible notifications on the UI.
+- Frontend: React, TypeScript, Vite, Tailwind CSS
+- Visualization: D3.js and Recharts
+- Backend: Express, TypeScript, tsx, and esbuild
+- AI: Google GenAI SDK
+- Persistence and authentication: Firebase
 
-### 4. CRISPR-Cas9 sgRNA Selection & Simulation
-*   **sgRNA Explorer**: Scans sequences to identify valid sgRNA candidates near discovered mutations.
-*   **Clinical Safety & Quality Scores**: Rates candidates with PAM verification, GC ratio analysis, simulated off-target toxicity risk indices, and cleavage efficiency percentages.
-*   **Experimental Simulation**: Predicts CRISPR bind scores, DNA cleavage locus, homologous repair template recommendations (HDR), and outlines clinical experimental workflows.
+## Run locally
 
-### 5. Curated Clinical Presets
-Includes highly validated disease and evolutionary biomarkers:
-*   `BRCA1`: The Ashkenazi Jewish founder mutation (**185delAG**) leading to structural frameshifts and premature translation termination.
-*   `HBB (Beta-Globin)`: Standard molecular culprit behind **Sickle Cell Anemia**, swapping codon 6 GAG (Glutamic Acid) to GTG (Valine).
-*   `CFTR`: The severe **p.Phe508del** deletion deleting functional Phenylalanine in Cystic Fibrosis.
-*   `SARS-CoV-2 Spike`: Receptor-binding domain adjustments showing viral adaptability.
-*   `FAM178B (Bajau Diving)`: Evolutionary variant associated with spleen physiological size expansions and deep-water hypoxia tolerance.
-*   `EPAS1 (Tibetan Altitude)`: Introgression from archaic Denisovans permitting survival in extreme high-altitude atmospheres.
+**Prerequisites:** Node.js and npm.
 
----
+```bash
+git clone https://github.com/nachikethjo-jpg/Genome-X.git
+cd Genome-X
+npm install
+npm run dev
+```
 
-## 🛠️ Stack Configuration
+Server-side AI and Firebase features require their corresponding project configuration. Keep credentials in local environment files or your deployment provider's secret manager. Never commit API keys, service-account files, or user data.
 
-*   **Frontend**: React (Vite, TS), Tailwind CSS, Lucide Icons, Recharts & D3.js.
-*   **Backend**: Express Server with bundled TypeScript rendering (`tsx` & `esbuild`).
-*   **AI Integration**: Google GenAI SDK (`@google/genai` with `gemini-3.5-flash`).
-*   **Persistence**: Firebase (Firestore & Auth) for tracking patient cohorts and historically simulated genome alignment variants.
+Available scripts:
+
+```bash
+npm run dev
+npm run lint
+npm run build
+npm start
+```
+
+## Responsible use and validation
+
+- Treat AI-generated interpretations as hypotheses, not authoritative classifications.
+- Confirm variant nomenclature, transcript choice, genome build, and evidence independently.
+- Do not interpret simulated confidence or CRISPR scores as experimentally validated performance.
+- Use synthetic or de-identified data for demonstrations.
+- Follow applicable institutional, privacy, and biosafety requirements.
+
+## Contributing
+
+Issues and pull requests are welcome. Include a concise problem description, reproducible steps, expected versus actual behavior, and relevant screenshots or test output. For scientific claims, include primary sources or database identifiers.
+
+## Project status
+
+This repository is an actively developed prototype. Check Issues and commit history for current work. Contributions that improve reproducibility, validation, documentation, accessibility, and test coverage are especially useful.
+
+## License
+
+No license is currently specified. Unless a license is added, standard copyright applies and reuse permissions are not granted by default.
